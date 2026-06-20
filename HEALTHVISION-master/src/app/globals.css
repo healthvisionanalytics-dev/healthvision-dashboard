@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-navy: #003366;
+  --color-navy-dark: #002244;
+  --color-navy-light: #0a4080;
+  --color-gold: #C8A800;
+  --color-gold-light: #e6c200;
+  --color-gold-muted: #a08600;
+  --color-surface: #F5F5F5;
+  --color-text-primary: #333333;
+
+  /* Font */
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #333333;
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-navy);
+}
+
+/* ── Motion utilities (Corporate personality) ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-150 { animation-delay: 0.15s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-250 { animation-delay: 0.25s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }

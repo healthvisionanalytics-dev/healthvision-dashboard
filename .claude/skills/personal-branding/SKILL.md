@@ -23,6 +23,7 @@ Don't try to hold every framework in your head at once — route to the right re
 | Choosing topics, platforms, format, posting cadence, or writing an actual piece of content (hook → problem → journey → lesson → CTA) | `references/content-system.md` |
 | "Where am I in this journey," scaling past the first few months, standing out in a crowded niche, monetization, realistic timelines | `references/growth-and-levels.md` |
 | Sharpening a specific sentence, headline, tagline, or piece of copy | `references/copywriting-craft.md` |
+| Reels/short-form video tactics — signature series, a recurring "set," bio iteration, double-down discipline, hook style | `references/platform-growth-tactics.md` — sort every tactic into "transferable" or "check against the persona" before applying it |
 | Anything that will carry the HAYAI name or be posted as a HAYAI founder/team member | `references/hayai-application.md` — read this one regardless of what else you read |
 
 For most real requests you'll need at least two of these: `brand-strategy.md` (or `growth-and-levels.md`) for the strategic frame, `content-system.md` or `copywriting-craft.md` for the actual writing, and `hayai-application.md` to keep it on-brand for HAYAI. Load only what the task needs — these are reference files, not required reading.

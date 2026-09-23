@@ -44,4 +44,7 @@ def ask(prompt: str) -> dict:
                     urls.append(c.url)
         elif block.type == "web_search_tool_result" and isinstance(block.content, list):
             urls.extend(r.url for r in block.content if getattr(r, "url", None))
-    return {"text": "".join(text), "urls": list(dict.fromkeys(urls)), "model": response.model}
+    u = response.usage
+    usage = {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
+             "searches": getattr(u.server_tool_use, "web_search_requests", 0) if u.server_tool_use else 0}
+    return {"text": "".join(text), "urls": list(dict.fromkeys(urls)), "model": response.model, "usage": usage}

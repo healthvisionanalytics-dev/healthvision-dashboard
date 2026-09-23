@@ -7,8 +7,8 @@ If running locally instead, set OPENAI_API_KEY / GEMINI_API_KEY.
 import os
 import requests
 
-OPENAI_MODEL = os.environ.get("PANEL_OPENAI_MODEL", "gpt-5")
-GEMINI_MODEL = os.environ.get("PANEL_GEMINI_MODEL", "gemini-2.5-flash")
+OPENAI_MODEL = os.environ.get("PANEL_OPENAI_MODEL", "gpt-5.5")
+GEMINI_MODEL = os.environ.get("PANEL_GEMINI_MODEL", "gemini-3.8-flash")
 
 
 def ask_chatgpt(prompt: str) -> dict:
@@ -33,7 +33,9 @@ def ask_chatgpt(prompt: str) -> dict:
             if part.get("type") == "output_text":
                 text.append(part.get("text", ""))
                 urls += [a["url"] for a in part.get("annotations", []) if a.get("type") == "url_citation"]
-    return {"text": "".join(text), "urls": list(dict.fromkeys(urls)), "model": data.get("model")}
+    searches = sum(1 for i in data.get("output", []) if i.get("type") == "web_search_call")
+    return {"text": "".join(text), "urls": list(dict.fromkeys(urls)), "model": data.get("model"),
+            "usage": {**(data.get("usage") or {}), "searches": searches}}
 
 
 def ask_gemini(prompt: str) -> dict:
@@ -49,9 +51,12 @@ def ask_gemini(prompt: str) -> dict:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     r = requests.post(url, json=body, headers=headers, timeout=300)
     r.raise_for_status()
-    cand = (r.json().get("candidates") or [{}])[0]
+    data = r.json()
+    cand = (data.get("candidates") or [{}])[0]
     text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
     chunks = cand.get("groundingMetadata", {}).get("groundingChunks", [])
     # Gemini returns redirect URIs; the chunk title carries the source domain.
     urls = [c["web"].get("title") or c["web"].get("uri") for c in chunks if "web" in c]
-    return {"text": text, "urls": list(dict.fromkeys(urls)), "model": GEMINI_MODEL}
+    queries = cand.get("groundingMetadata", {}).get("webSearchQueries", [])
+    return {"text": text, "urls": list(dict.fromkeys(urls)), "model": GEMINI_MODEL,
+            "usage": {**(data.get("usageMetadata") or {}), "searches": len(queries)}}

@@ -1,5 +1,8 @@
 # HAYAI ASO Master Action Plan
 
+> **Update 2026-09-23:** launch confirmed for **Thu 1 Oct 2026**. The 8-week schedule below is superseded by `04-launch/timeline-launch-oct1.md` (8-day plan). Pre-launch A/B tests, pre-registration and Search Ads keyword validation move to after launch.
+
+
 **Generated:** Wed 2026-09-23
 **Platform:** Apple App Store + Google Play Store
 **Market:** Egypt (storefront EG). Arabic (primary listing) + English (secondary).

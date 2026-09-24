@@ -19,6 +19,7 @@ Don't try to hold every framework in your head at once — route to the right re
 
 | If the task is about... | Read |
 |---|---|
+| Writing or reviewing any actual LinkedIn post | `references/linkedin-post-framework.md` **first, always** — Story → Lesson learnt → Actionable advice → You is the mandatory structure, not optional texture |
 | Defining someone's brand, positioning it against the field, their origin/story, what they should and shouldn't be associated with | `references/brand-strategy.md` |
 | Choosing topics, platforms, format, posting cadence, or writing an actual piece of content (hook → problem → journey → lesson → CTA) | `references/content-system.md` |
 | "Where am I in this journey," scaling past the first few months, standing out in a crowded niche, monetization, realistic timelines | `references/growth-and-levels.md` |
@@ -30,6 +31,7 @@ For most real requests you'll need at least two of these: `brand-strategy.md` (o
 
 ## A few things to hold onto no matter which file you're in
 
+- **Every LinkedIn post is Story → Lesson learnt → Actionable advice → You, no exceptions without a stated reason.** Read `references/linkedin-post-framework.md` before drafting one. "Must go viral" means the copywriting has to be sharp enough to stop a scroll — it does not mean post more often or stretch a claim to provoke.
 - **Brand = association, not aesthetics.** Before writing anything, be able to finish the sentence: "I want people to associate [person] with ___." If you can't, stop and figure that out first — a nicer sentence won't fix an undefined brand.
 - **Concrete beats clever.** A line that can be visualized, proven true or false, and couldn't be said by a competitor will outperform a "nicer-sounding" abstract one every time. This is the single most useful lens for editing anything this skill produces — see `references/copywriting-craft.md` for the full test.
 - **Vulnerability and specificity build trust faster than polish.** A real story (a specific failure, a specific number, a specific moment) beats a generic trait-claim ("hardworking," "patient-first," "innovative") every time. If a sentence could be said by any healthtech founder in Egypt, keep rewriting it.
